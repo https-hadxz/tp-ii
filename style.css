@@ -1,0 +1,134 @@
+/* =====================================================
+   VARIÁVEIS DE COR
+   Declaradas em :root (a raiz da página) e usadas com var(--nome).
+   Para mudar o visual, basta trocar aqui, em um único lugar.
+   ===================================================== */
+:root {
+  --fundo: #12303a;       /* cor de fundo da página */
+  --painel: #1b4552;      /* painel de pontos e borda do tabuleiro */
+  --tabuleiro: #0c1a20;   /* fundo escuro do canvas */
+  --texto: #f2f7f2;       /* cor do texto */
+  --destaque: #f4b942;    /* amarelo: números e botão */
+}
+
+/* O asterisco seleciona TODOS os elementos.
+   border-box faz padding e borda entrarem na largura declarada, o que evita
+   que caixas estourem a tela por causa do espaçamento. */
+* { box-sizing: border-box; }
+
+/* =====================================================
+   PÁGINA
+   ===================================================== */
+body {
+  margin: 0;                  /* remove a margem padrão do navegador */
+  min-height: 100vh;          /* altura mínima = 100% da altura da tela (vh = viewport height) */
+  display: flex;              /* flexbox: facilita alinhar o conteúdo */
+  justify-content: center;    /* centraliza na horizontal */
+  align-items: center;        /* centraliza na vertical */
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Verdana, Geneva, sans-serif;  /* se a primeira fonte não existir, usa a próxima */
+}
+
+/* =====================================================
+   CAIXA CENTRAL (class="jogo" no HTML => seletor .jogo)
+   ===================================================== */
+.jogo {
+  width: 100%;          /* ocupa toda a largura disponível... */
+  max-width: 440px;     /* ...mas nunca passa de 440px (importante para telas grandes) */
+  padding: 16px;        /* espaço interno entre a borda da caixa e o conteúdo */
+  text-align: center;   /* centraliza os textos */
+}
+
+/* Seletor de elemento: afeta todas as tags h1 */
+h1 {
+  margin: 0 0 12px;     /* margem: 0 em cima e nos lados, 12px embaixo */
+  font-size: 1.8rem;    /* rem = múltiplo do tamanho de fonte base da página */
+}
+
+/* =====================================================
+   PAINEL DE PONTUAÇÃO
+   ===================================================== */
+.painel {
+  display: flex;
+  justify-content: space-between;  /* "Pontos" na esquerda e "Recorde" na direita */
+  margin-bottom: 10px;
+  padding: 8px 14px;               /* 8px em cima/embaixo, 14px nos lados */
+  background: var(--painel);
+  border-radius: 8px;              /* cantos arredondados */
+}
+.painel p { margin: 0; }           /* seletor descendente: só os p dentro de .painel */
+.painel strong {
+  color: var(--destaque);
+  font-size: 1.2rem;
+}
+
+/* =====================================================
+   TABULEIRO (id="tabuleiro" => seletor #tabuleiro)
+   ===================================================== */
+#tabuleiro {
+  width: 100%;                  /* acompanha a largura da caixa: é isso que o torna responsivo */
+  height: auto;
+  aspect-ratio: 1 / 1;          /* mantém a proporção quadrada (largura = altura) */
+  background: var(--tabuleiro);
+  border: 4px solid var(--painel);  /* espessura, estilo e cor da borda */
+  border-radius: 8px;
+}
+
+#mensagem {
+  min-height: 1.5em;   /* reserva espaço para o layout não "pular" quando o texto muda */
+  margin: 10px 0;      /* 10px em cima e embaixo, 0 nos lados */
+}
+
+/* =====================================================
+   CONTROLES
+   ===================================================== */
+.controles {
+  display: flex;
+  flex-direction: column;  /* itens empilhados (em telas pequenas) */
+  gap: 12px;               /* espaço entre os itens */
+  align-items: stretch;    /* itens ocupam toda a largura */
+}
+.controles label {
+  display: flex;
+  flex-direction: column;  /* texto em cima, campo embaixo */
+  gap: 4px;
+  text-align: left;
+}
+
+/* Seletor múltiplo (vírgula): mesmas regras para select e button */
+select, button {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  background: var(--destaque);
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;      /* muda o cursor do mouse para a "mãozinha" */
+}
+
+/* Pseudo-classe :hover = quando o mouse está sobre o elemento */
+button:hover { filter: brightness(1.1); }   /* clareia 10% */
+
+/* :focus-visible = quando o elemento é selecionado pelo teclado (acessibilidade) */
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;   /* afasta o contorno da borda do elemento */
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   Media query: as regras abaixo só valem quando a tela tem 480px ou mais.
+   Em telas menores, valem as regras de cima (controles em coluna).
+   ===================================================== */
+@media (min-width: 480px) {
+  .controles {
+    flex-direction: row;      /* controles lado a lado */
+    align-items: flex-end;    /* alinha todos pela parte de baixo */
+  }
+  .controles label { flex: 1; }  /* cada rótulo divide o espaço igualmente */
+}

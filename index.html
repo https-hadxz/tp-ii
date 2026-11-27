@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Declara que este documento usa HTML5. Sempre vem na primeira linha. -->
+<!-- O HTML define a ESTRUTURA da página (o que existe). A aparência está no
+     style.css e o comportamento no script.js. -->
+<html lang="pt-BR"> <!-- lang informa o idioma (ajuda leitores de tela e tradutores) -->
+
+<!-- HEAD: informações sobre a página. Nada daqui aparece na tela, exceto o título da aba. -->
+<head>
+  <!-- Codificação de caracteres: permite acentos e ç sem erro -->
+  <meta charset="UTF-8">
+
+  <!-- Faz a página se ajustar à largura da tela do celular (essencial para ser responsiva) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Texto exibido na aba do navegador -->
+  <title>Jogo da Cobrinha</title>
+
+  <!-- Liga este HTML ao arquivo de estilos (CSS). Fica no head para o visual carregar antes do conteúdo. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- BODY: tudo que aparece na tela -->
+<body>
+  <!-- main: o conteúdo principal da página. A classe "jogo" é usada pelo CSS (.jogo) para estilizar. -->
+  <main class="jogo">
+
+    <!-- h1: título principal da página -->
+    <h1>Jogo da Cobrinha</h1>
+
+    <!-- section: agrupa o painel de pontuação -->
+    <section class="painel">
+      <!-- O id permite ao JavaScript encontrar o elemento (getElementById) e trocar o número.
+           <strong> deixa o texto em destaque. Começa em 0 e o script.js atualiza. -->
+      <p>Pontos: <strong id="pontuacao">0</strong></p>
+      <p>Recorde: <strong id="recorde">0</strong></p>
+    </section>
+
+    <!-- canvas: "tela de desenho". O JavaScript desenha nele a cobrinha e a comida.
+         width e height definem a resolução interna (400x400 pixels = 20x20 casas de 20px).
+         O CSS pode mudar o tamanho exibido sem alterar essa resolução. -->
+    <canvas id="tabuleiro" width="400" height="400"></canvas>
+
+    <!-- Mensagem de status: o JavaScript troca este texto (instruções, "Fim de jogo").
+         role="status" avisa leitores de tela quando o texto mudar. -->
+    <p id="mensagem" role="status">Pressione uma seta do teclado para começar.</p>
+
+    <!-- Área de controles do jogador -->
+    <section class="controles">
+
+      <!-- label: rótulo do campo. Ao envolver o campo, clicar no texto também ativa o campo. -->
+      <label>
+        Dificuldade
+        <!-- select: lista suspensa. O "value" de cada option é o que o JavaScript lê
+             (elDificuldade.value) e bate com as chaves do objeto DIFICULDADES. -->
+        <select id="dificuldade">
+          <option value="facil">Fácil</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+
+      <label>
+        <!-- O span mostra o valor atual; o JavaScript o atualiza quando o controle muda -->
+        Velocidade: <span id="valorVelocidade">5</span>
+        <!-- input type="range": controle deslizante. min, max e value definem o intervalo e o valor inicial. -->
+        <input type="range" id="velocidade" min="1" max="10" value="5">
+      </label>
+
+      <!-- button: botão clicável. type="button" evita que ele se comporte como envio de formulário.
+           O JavaScript escuta o clique pelo id. -->
+      <button id="btnReiniciar" type="button">Reiniciar</button>
+    </section>
+  </main>
+
+  <!-- O JavaScript vem por último de propósito: quando o script roda, todos os elementos acima
+       já existem, então getElementById consegue encontrá-los. -->
+  <script src="script.js"></script>
+</body>
+</html>
